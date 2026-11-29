@@ -1,10 +1,11 @@
 
 import { useLocalSearchParams, Stack } from 'expo-router';
-import { View, Text, ActivityIndicator, Button } from 'react-native';
+import { ScrollView, Text, ActivityIndicator, Button } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useEvents } from '../../src/hooks/useEvents';
 import ScreenHeader from '../../src/components/ScreenHeader';
 import HolidayNote from '../../src/components/HolidayNote';
+import { ChatPanel } from '../../src/components/ChatPanel';
 
 export default function EventDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -75,7 +76,7 @@ export default function EventDetailsScreen() {
     );
   }
 
-  return (
+    return (
     <SafeAreaView
       edges={['top', 'bottom']}
       style={{ flex: 1, padding: 20 }}
@@ -83,29 +84,38 @@ export default function EventDetailsScreen() {
       <ScreenHeader title={event.title} showBack />
       <Stack.Screen options={{ title: event.title }} />
 
-      <Text
-        style={{
-          fontSize: 24,
-          fontWeight: 'bold',
-          marginBottom: 16,
-        }}
-      >
-        {event.title}
-      </Text>
+      <ScrollView keyboardShouldPersistTaps="handled">
 
-      <Text style={{ fontSize: 16, marginBottom: 8 }}>
-        Date: {event.date}
-      </Text>
+        <Text
+          style={{
+            fontSize: 24,
+            fontWeight: 'bold',
+            marginBottom: 16,
+          }}
+        >
+          {event.title}
+        </Text>
 
-      <HolidayNote date={event.date} />
+        <Text style={{ fontSize: 16, marginBottom: 8 }}>
+          Date: {event.date}
+        </Text>
 
-      <Text style={{ fontSize: 16, marginBottom: 8 }}>
-        Place: {event.place}
-      </Text>
+        <HolidayNote date={event.date} />
 
-      <Text style={{ fontSize: 16 }}>
-        Available seats: {event.seats}
-      </Text>
+        <Text style={{ fontSize: 16, marginBottom: 8 }}>
+          Place: {event.place}
+        </Text>
+
+        <Text style={{ fontSize: 16 }}>
+          Available seats: {event.seats}
+        </Text>
+
+        <ChatPanel
+          eventId={event.id}
+          eventTitle={event.title}
+        />
+
+      </ScrollView>
     </SafeAreaView>
   );
 }
